@@ -152,9 +152,6 @@ std::vector<int> PmergeMe::fordJohnson(std::vector<int> arr)
     //insert pend
     for (size_t i = 0; i < pend.size(); i++)
         binaryInsert(mainChain, pend[i]);
-    // insert straggler
-    if (has_straggler)
-        binaryInsert(mainChain, straggler);
     return mainChain;
 }
 //binary insertion of pend into mainChain using binary serach
@@ -163,13 +160,13 @@ void PmergeMe::binaryInsert(std::vector<int> &mainChain, int value)
     size_t left = 0;
     size_t right = mainChain.size();
 
-    for (size_t  i = 0; mainChain.size(); i++)
+    while (left < right)
     {
         size_t mid = left + (right - left) / 2;
-        if (left > right)
+        if (mainChain[mid] < value)
             left = mid + 1;
         else
             right = mid;
-        mainChain.insert(mainChain.begin() + left , value); 
     }
+    mainChain.insert(mainChain.begin() + left , value); 
 }
